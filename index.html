@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Bestie! ✨🎂</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #e8dff5 100%);
+      --card-bg: #ffffff;
+      --primary: #ff758f;
+      --primary-hover: #ff4d6d;
+      --text-dark: #2b2d42;
+      --accent-yellow: #ffb703;
+      --accent-pink: #ffb3c1;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(255, 117, 143, 0.15);
+      padding: 30px;
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* SLIDE STYLING */
+    .slide {
+      display: none;
+      animation: slideIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      text-align: center;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* TYPOGRAPHY */
+    .title-script {
+      font-family: 'Sacramento', cursive;
+      font-size: 3.5rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+    }
+
+    p {
+      color: #555;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* MUSIC BAR */
+    .music-bar {
+      background: #fff0f3;
+      padding: 8px 16px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      border: 1px solid #ffccd5;
+    }
+
+    .music-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SLIDE 1: COVER */
+    .cover-avatar {
+      width: 300px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-pink);
+      margin: 15px auto;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* PHOTO VARIATION 1: POLAROIDS (4 Photos) */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+      padding: 10px;
+    }
+
+    .polaroid-card {
+      background: white;
+      padding: 10px 10px 20px 10px;
+      border-radius: 6px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      border: 1px solid #f0f0f0;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      z-index: 5;
+    }
+
+    .polaroid-card:nth-child(1) { transform: rotate(-3deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(2deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(3deg); }
+    .polaroid-card:nth-child(4) { transform: rotate(-2deg); }
+
+    /* Tape effect on polaroid */
+    .polaroid-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 35%;
+      width: 40px;
+      height: 20px;
+      background: rgba(216, 208, 208, 0.7);
+      border: 1px solid rgba(0,0,0,0.05);
+      transform: rotate(-2deg);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .polaroid-card span {
+      font-size: 0.75rem;
+      font-family: 'arial', cursive;
+      font-weight: bold;
+      color: #444;
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* PHOTO VARIATION 2: FILMSTRIP & BENTO (6 Photos) */
+    .filmstrip-container {
+      display: flex;
+      gap: 10px;
+      background: #3d3e4a;
+      padding: 12px 8px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      overflow-x: auto;
+    }
+
+    .film-frame {
+      min-width: 100px;
+      height: 90px;
+      background: rgb(247, 246, 246);
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .film-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .bento-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 110px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bento-badge {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(246, 240, 240, 0.85);
+      backdrop-filter: blur(4px);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    /* SLIDE 4: INTERACTIVE BIRTHDAY CAKE */
+    .cake-container {
+      position: relative;
+      margin: 30px auto 20px auto;
+      width: 180px;
+      height: 140px;
+    }
+
+    .cake-body {
+      width: 180px;
+      height: 90px;
+      background: #ffb3c1;
+      border-radius: 15px 15px 10px 10px;
+      position: absolute;
+      bottom: 0;
+      box-shadow: 0 8px 0 #ff758f;
+    }
+
+    .cake-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 30px;
+      background: #fff;
+      border-radius: 15px 15px 12px 12px;
+    }
+
+    .candles {
+      display: flex;
+      justify-content: space-around;
+      width: 120px;
+      position: absolute;
+      top: 15px;
+      left: 30px;
+      z-index: 2;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      background: repeating-linear-gradient(45deg, #ffb703, #ffb703 5px, #fff 5px, #fff 10px);
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .flame {
+      width: 12px;
+      height: 18px;
+      background: #ff9e00;
+      border-radius: 50% 50% 20% 20%;
+      position: absolute;
+      top: -20px;
+      left: 0;
+      box-shadow: 0 0 10px #ff9e00, 0 0 20px #ff0000;
+      animation: flicker 0.6s infinite alternate;
+      transition: all 0.3s;
+    }
+
+    .candle.extinct .flame {
+      opacity: 0;
+      transform: scale(0.1);
+    }
+
+    .candle.extinct::after {
+      content: '💨';
+      position: absolute;
+      top: -25px;
+      left: -5px;
+      font-size: 12px;
+      animation: fadeUp 0.8s forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.15) rotate(2deg); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-15px); }
+    }
+
+    .cake-hint {
+      background: #fff0f3;
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    /* SLIDE 5: INTERACTIVE BESTIE AWARDS & BUCKET LIST */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .award-card {
+      background: #ffffff;
+      border: 2px dashed var(--accent-pink);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .award-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 6px 15px rgba(255, 117, 143, 0.2);
+    }
+
+    .award-card.flipped {
+      background: #fff0f3;
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    }
+
+    .award-icon {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .award-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .award-desc {
+      font-size: 0.75rem;
+      color: #444;
+      margin-top: 4px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .award-card.flipped .award-desc {
+      display: block;
+    }
+
+    .bucket-list {
+      background: #fff8f9;
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-top: 15px;
+      border: 1px solid #ffccd5;
+      text-align: left;
+    }
+
+    .bucket-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .bucket-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #444;
+      margin-bottom: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bucket-item input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .bucket-item.completed span {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    /* PASSCODE LOCK SCREEN FOR LETTER */
+    .lock-card {
+      background: #fff0f3;
+      border: 2px dashed var(--primary);
+      border-radius: 20px;
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(255, 117, 143, 0.12);
+    }
+
+    .lock-icon {
+      font-size: 2.8rem;
+      margin-bottom: 5px;
+      animation: pulseLock 2s infinite;
+    }
+
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 15px 0;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 220px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      background: white;
+      border: 1px solid #ffccd5;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: #ffe6eb;
+    }
+
+    .key-btn.clear-btn {
+      background: #ffe6eb;
+      color: var(--primary);
+    }
+
+    .pin-error {
+      color: #e63946;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .letter-unlocked {
+      display: none;
+      animation: openLetter 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes openLetter {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* SLIDE 6: LETTER BOX */
+    .letter-box {
+      background: #fff8f9;
+      border: 1px dashed var(--primary);
+      padding: 20px;
+      border-radius: 18px;
+      text-align: left;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    /* NAVIGATION */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(255, 117, 143, 0.3);
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      background: #e0e0e0;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffd0d8;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 10px;
+      background: var(--primary);
+    }
+
+    /* LIGHTBOX POPUP MODAL STYLES */
+    .cover-avatar, 
+    .polaroid-card img, 
+    .film-frame img, 
+    .bento-item img {
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .cover-avatar:hover, 
+    .polaroid-card img:hover, 
+    .film-frame img:hover, 
+    .bento-item img:hover {
+      filter: brightness(1.05);
+    }
+
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .lightbox-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 75vh;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      transform: scale(0.85);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      object-fit: contain;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .lightbox-modal.active .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-caption {
+      margin-top: 15px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      max-width: 80%;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      color: white;
+      font-size: 2.2rem;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas Element -->
+  <canvas id="confetti-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 99999;"></canvas>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" loop>
+    <source src="Body Pata Pata - Heru Fvnky Rmx (128k).mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    
+    <!-- SLIDE 1: COVER -->
+    <div class="slide active" id="slide-1">
+      <h1 class="title-script">Happy Birthday!</h1>
+      <!-- Foto 1 (Main Cover) -->
+      <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (30).jpeg" alt="Foto Cover" class="cover-avatar">
+      <h2>Selamat Ulang Tahun, Bestie! ✨</h2>
+      <p>Hari ini hari spesial kamu! Aku udah bikin web mini ini khusus buat merayakan hari lahir my bestod 💖</p>
+      
+      <div class="music-bar">
+        <button class="music-btn" onclick="toggleMusic()">🎵</button>
+        <span id="music-text" style="font-size: 0.8rem; color: #555;">Putar Musik 🎶</span>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: PHOTOS PART 1 (POLAROIDS - 4 FOTO) -->
+    <div class="slide" id="slide-2">
+      <h2>Polaroid Memories 📸</h2>
+      <p>Empat momen random!</p>
+      
+      <div class="polaroid-grid">
+        <!-- Foto 2 -->
+        <div class="polaroid-card">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (9).jpeg" alt="Foto 2">
+          <span> Main bareng ☕</span>
+        </div>
+        <!-- Foto 3 -->
+        <div class="polaroid-card">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (2).jpeg" alt="Foto 3">
+          <span>Jalan-Jalan dengan sepatu rodaku 🌸</span>
+        </div>
+        <!-- Foto 4 -->
+        <div class="polaroid-card">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (14).jpeg" alt="Foto 4">
+          <span> Gasengaja samaan 👭</span>
+        </div>
+        <!-- Foto 5 -->
+        <div class="polaroid-card">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (13).jpeg" alt="Foto 5">
+          <span>Esemka 😂</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: PHOTOS PART 2 (FILMSTRIP & BENTO - 5 FOTO) -->
+    <div class="slide" id="slide-3">
+      <h2>More Snapshot Highlights 🎞️</h2>
+      <p>Filmstrip & Bento Grid momen spesial kita!</p>
+      
+      <!-- Filmstrip (Foto 6 & 7) -->
+      <div class="filmstrip-container">
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (20).jpeg" alt="Foto 6">
+        </div>
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (16).jpeg" alt="Foto 7">
+        </div>
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (3).jpeg" alt="Foto 8">
+        </div>
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (18).jpeg" alt="Foto 8">
+        </div>
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (23).jpeg" alt="Foto 8">
+        </div>
+        <div class="film-frame">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (12).jpeg" alt="Foto 8">
+        </div>
+      </div>
+      
+
+      <!-- Bento Grid (Foto 8, 9, 10) -->
+      <div class="bento-grid">
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (27).jpeg" alt="Foto 8">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (28).jpeg" alt="Foto 9">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (29).jpeg" alt="Foto 10">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (31).jpeg" alt="Foto 10">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (32).jpeg" alt="Foto 10">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+        <div class="bento-item">
+          <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (33).jpeg" alt="Foto 10">
+          <span class="bento-badge">Jalan-jalannn... 🚗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: INTERACTIVE CAKE & CANDLES -->
+    <div class="slide" id="slide-4">
+      <h1 class="title-script">Make a Wish! 🎂</h1>
+      <p id="cake-instruction">Klik ketiga lilinnya buat tiup dan nyalain harapanmu! 🕯️</p>
+      
+      <div class="cake-container">
+        <div class="candles">
+          <div class="candle" onclick="extinguishCandle(this)">
+            <div class="flame"></div>
+          </div>
+          <div class="candle" onclick="extinguishCandle(this)">
+            <div class="flame"></div>
+          </div>
+          <div class="candle" onclick="extinguishCandle(this)">
+            <div class="flame"></div>
+          </div>
+        </div>
+        <div class="cake-body"></div>
+      </div>
+
+      <div class="cake-hint" id="cake-status">3 Lilin Menyala 🕯️</div>
+    </div>
+
+    <!-- SLIDE 5: INTERACTIVE BESTIE AWARDS & BUCKET LIST -->
+    <div class="slide" id="slide-5">
+      <h2>Bestie Awards & Bucket List! 🏆✨</h2>
+      <p>Klik kartu nominasi di bawah buat buka penghargaannya, lalu centang rencana seru kita nanti!</p>
+      
+      <!-- Interactive Award Cards -->
+      <div class="cards-grid">
+        <div class="award-card" onclick="flipAward(this)">
+          <div class="award-icon">🏆</div>
+          <div class="award-title">Nominasi #1</div>
+          <div class="award-desc"><b>Ratu Curhat 24/7!</b><br>Inpo dari segala inpo, lambe turah 💖</div>
+        </div>
+        <div class="award-card" onclick="flipAward(this)">
+          <div class="award-icon">🍕</div>
+          <div class="award-title">Nominasi #2</div>
+          <div class="award-desc"><b>Partner Jajan No.1!</b><br>Selalu gaskeun diajak kulineran 🧋</div>
+        </div>
+        <div class="award-card" onclick="flipAward(this)">
+          <div class="award-icon">👑</div>
+          <div class="award-title">Nominasi #3</div>
+          <div class="award-desc"><b>Support Utama!</b><br>Bikin hari-hari selalu rame ✨</div>
+        </div>
+        <div class="award-card" onclick="flipAward(this)">
+          <div class="award-icon">🎓</div>
+          <div class="award-title">Nominasi #4</div>
+          <div class="award-desc"><b>Partner Sukses!</b><br>sukses bareng sampai tua 👭</div>
+        </div>
+      </div>
+
+      <!-- Interactive Bucket List Checklist -->
+      <div class="bucket-list">
+        <div class="bucket-title">📌 Bestie Bucket List Impian:</div>
+        <label class="bucket-item">
+          <input type="checkbox" onchange="toggleBucket(this)">
+          <span>Kaya Raya dunia akhirat Bareng ✨</span>
+        </label>
+        <label class="bucket-item">
+          <input type="checkbox" onchange="toggleBucket(this)">
+          <span>Nongki ngga ke blokm mulu ☕</span>
+        </label>
+        <label class="bucket-item">
+          <input type="checkbox" onchange="toggleBucket(this)">
+          <span>Umroh atau trip ke luar negeri bareng ✨</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Slide 6: Locked Secret Letter -->
+    <div class="slide" id="slide-6">
+      <h2>Surat Khusus Buat Kamu 💌</h2>
+      
+      <!-- Lock Screen -->
+      <div class="lock-card" id="lock-screen">
+        <p style="font-weight: 600; color: var(--primary-hover); margin-bottom: 5px;">
+          🔒 Surat Dikunci PIN Rahasia
+        </p>
+        <p style="font-size: 0.8rem; color: #777;">Masukkan 6 Digit PIN Rahasia</p>
+        
+        <div class="pin-dots">
+          <div class="pin-dot" id="dot-0"></div>
+          <div class="pin-dot" id="dot-1"></div>
+          <div class="pin-dot" id="dot-2"></div>
+          <div class="pin-dot" id="dot-3"></div>
+          <div class="pin-dot" id="dot-4"></div>
+          <div class="pin-dot" id="dot-5"></div>
+        </div>
+
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button>
+          <button class="key-btn" onclick="pressKey('2')">2</button>
+          <button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button>
+          <button class="key-btn" onclick="pressKey('5')">5</button>
+          <button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button>
+          <button class="key-btn" onclick="pressKey('8')">8</button>
+          <button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" style="color: #888;" onclick="clearPin()">C</button>
+          <button class="key-btn" onclick="pressKey('0')">0</button>
+          <button class="key-btn" style="color: var(--primary);" onclick="checkPin()">🔓</button>
+        </div>
+
+        <p id="pin-error" style="color: red; font-size: 0.8rem; margin-top: 10px; min-height: 18px;"></p>
+      </div>
+      </div>
+
+    <!-- SLIDE 6: PERSONAL LETTER -->
+    <div class="slide" id="slide-6">
+      <h2>Surat Dari Sahabatmu 💌</h2>
+      <div class="letter-box">
+        Hai Sahabatku Tercinta! 💖
+
+        Selamat ulang tahun ya! Nggak kerasa kita udah ngelewati banyak hal bareng-bareng. Makasih banyak udah selalu jadi sahabat yang baik, pendengar curhat, jadi orang yang selalu bikin hari-hariku ramai.
+
+        Di usiamu yang baru ini, aku berdoa semoga kamu makin bahagia, makin sukses di karir nya, selalu sehat, dan semua impian yang kamu cita-citakan bisa tercapai satu per satu.
+
+        Tetap jadi dirimu yang luar biasa! Aku bakal selalu dukung nk aku iso, trs nk kowe memang, nek kalah moh. Enjoy your special day! 🎉🎂✨
+        ......Pek SEMANGATTT YAA PEK YA.....
+      </div>
+    </div>
+
+    <!-- Slide 7: Closing / Wish -->
+    <div class="slide" id="slide-7">
+      <h1 class="title-script">Make a Wish! 🕯️</h1>
+      <h2>Happy Birthday Bestie! 🎉</h2>
+      <p>Semoga tahun ini membawa lebih banyak tawa, petualangan baru, dan kenangan indah bareng!</p>
+      <img src="c:\Users\niken\OneDrive\Pictures\lisa project\lisa (32).jpeg" alt="Birthday Celebration" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 16px; margin-top: 10px;">
+    </div>
+
+    <!-- NAVIGASI & DOTS -->
+    <div class="nav-buttons">
+      <button class="btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Kembali</button>
+      
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <button class="btn" id="nextBtn" onclick="changeSlide(1)">Lanjut</button>
+    </div>
+
+  </div>
+
+  
+
+  <!-- LIGHTBOX POPUP MODAL -->
+  <div id="lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="Popup Photo">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const music = document.getElementById('bg-music');
+    const musicText = document.getElementById('music-text');
+    let isPlaying = false;
+    let extinctCount = 0;
+    let myConfetti = null;
+
+    // Inisialisasi Canvas Confetti secara aman
+    function initConfetti() {
+      try {
+        const canvas = document.getElementById('confetti-canvas');
+        if (canvas && typeof confetti === 'function') {
+          myConfetti = confetti.create(canvas, { resize: true, useWorker: false });
+        }
+      } catch (e) {
+        console.warn('Confetti initialization warning:', e);
+      }
+    }
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (dots[i]) dots[i].classList.remove('active');
+      });
+
+      slides[index].classList.add('active');
+      if (dots[index]) dots[index].classList.add('active');
+
+      prevBtn.disabled = index === 0;
+      if (index === slides.length - 1) {
+        nextBtn.innerText = "Selesai ✨";
+      } else {
+        nextBtn.innerText = "Lanjut";
+      }
+
+      if (index === 0 || index === slides.length - 1) {
+        triggerConfetti();
+      }
+    }
+
+    function changeSlide(direction) {
+      currentSlide += direction;
+      if (currentSlide >= slides.length) {
+        currentSlide = slides.length - 1;
+      }
+      if (currentSlide < 0) {
+        currentSlide = 0;
+      }
+      showSlide(currentSlide);
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicText.innerText = "Putar Musik 🎶";
+      } else {
+        music.play();
+        musicText.innerText = "Jeda Musik ⏸️";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Interaksi Tiup Lilin
+    function extinguishCandle(candleEl) {
+      if (!candleEl.classList.contains('extinct')) {
+        candleEl.classList.add('extinct');
+        extinctCount++;
+        
+        const remaining = 3 - extinctCount;
+        const statusEl = document.getElementById('cake-status');
+        
+        if (remaining > 0) {
+          statusEl.innerText = `${remaining} Lilin Menyala 🕯️`;
+        } else {
+          statusEl.innerText = "Hooray! Semua Lilin Terpadamkan! 🎉";
+          document.getElementById('cake-instruction').innerText = "Semoga semua harapanmu terkabul ya bestie! ✨";
+          triggerConfetti();
+        }
+      }
+    }
+
+    // Interaksi Kartu Award (Flip)
+    function flipAward(cardEl) {
+      if (!cardEl.classList.contains('flipped')) {
+        cardEl.classList.add('flipped');
+        triggerConfetti();
+      }
+    }
+
+    // Interaksi Checklist Bucket List
+    function toggleBucket(checkboxEl) {
+      const labelEl = checkboxEl.closest('.bucket-item');
+      if (checkboxEl.checked) {
+        labelEl.classList.add('completed');
+        triggerConfetti();
+      } else {
+        labelEl.classList.remove('completed');
+      }
+    }
+
+    // Secret PIN lock mechanism
+    const SECRET_PIN = "030804";
+    let inputPin = "";
+
+    function pressKey(num) {
+      if (inputPin.length < 6) {
+        inputPin += num;
+        updatePinDots();
+        document.getElementById('pin-error').innerText = "";
+      }
+      if (inputPin.length === 6) {
+        setTimeout(checkPin, 200);
+      }
+    }
+
+    function clearPin() {
+      inputPin = inputPin.slice(0, -1);
+      updatePinDots();
+      document.getElementById('pin-error').innerText = "";
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 6; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (dot) {
+          if (i < inputPin.length) {
+            dot.classList.add('filled');
+          } else {
+            dot.classList.remove('filled');
+          }
+        }
+      }
+    }
+
+    function checkPin() {
+      const lockCard = document.getElementById('lock-screen');
+      const errorEl = document.getElementById('pin-error');
+      
+      if (inputPin === SECRET_PIN) {
+        lockCard.style.display = 'none';
+        document.getElementById('unlocked-letter').style.display = 'block';
+        triggerConfetti();
+      } else {
+        errorEl.innerText = "PIN Salah! Coba lagi ya 😉";
+        lockCard.classList.add('shake');
+        setTimeout(() => lockCard.classList.remove('shake'), 400);
+        inputPin = "";
+        updatePinDots();
+      }
+    }
+
+    // Effect Confetti (Safe Fallback)
+    function triggerConfetti() {
+      try {
+        if (myConfetti) {
+          myConfetti({
+            particleCount: 70,
+            spread: 60,
+            origin: { y: 0.6 }
+          });
+        } else if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 70,
+            spread: 60,
+            origin: { y: 0.6 }
+          });
+        }
+      } catch (e) {
+        console.warn('Confetti trigger error:', e);
+      }
+    }
+
+    // FITUR LIGHTBOX POPUP FOTO
+    function openLightbox(imgEl) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
+      lightboxImg.src = imgEl.src;
+
+      // Ambil caption dari alt atau teks terdekat (span)
+      let captionText = imgEl.alt || '';
+      const parent = imgEl.parentElement;
+      const span = parent.querySelector('span');
+      if (span) {
+        captionText = span.innerText;
+      }
+
+      if (captionText) {
+        lightboxCaption.innerText = captionText;
+        lightboxCaption.style.display = 'inline-block';
+      } else {
+        lightboxCaption.style.display = 'none';
+      }
+
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      // Tutup modal jika klik di area latar belakang hitam, tombol close (x), atau dipanggil langsung
+      if (!event || event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        const lightbox = document.getElementById('lightbox');
+        lightbox.classList.remove('active');
+      }
+    }
+
+    window.onload = () => {
+      initConfetti();
+      triggerConfetti();
+
+      // Pasang event listener otomatis ke semua foto
+      const clickableImages = document.querySelectorAll('.cover-avatar, .polaroid-card img, .film-frame img, .bento-item img');
+      clickableImages.forEach(img => {
+        img.addEventListener('click', () => openLightbox(img));
+      });
+
+      // Buka modal bisa ditutup juga pake tombol ESC di keyboard
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    };
+  </script>
+</body>
+</html>
